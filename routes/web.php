@@ -1,62 +1,32 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
-/*
-|--------------------
-| Public Pages
-|--------------------
-*/
 use App\Http\Controllers\HomeController;
-
-Route::get('/', [HomeController::class, 'index'])->name('home');
-
-/*
-|--------------------
-| Contact (Public)
-|--------------------
-*/
 use App\Http\Controllers\ContactController;
 
-Route::post('/contact', [ContactController::class, 'store'])
-    ->name('contact.store');
+/*
+|--------------------
+| Public
+|--------------------
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 /*
 |--------------------
-| 🔐 SECRET ADMIN DASHBOARD (NO AUTH)
+| 🔐 SECRET ADMIN (NO LOGIN)
 |--------------------
 */
+Route::middleware('admin.secret')->prefix('admin')->group(function () {
 
-Route::prefix('admin')->group(function () {
-
-    Route::get('/{secret}', function ($secret) {
-
-        if ($secret !== env('ADMIN_SECRET')) {
-            abort(404);
-        }
-
+    Route::get('/dashboard', function () {
         return view('admin.dashboard');
     });
 
-    Route::get('/{secret}/skills', function ($secret) {
-        if ($secret !== env('ADMIN_SECRET')) abort(404);
-        return app(App\Http\Controllers\Admin\SkillController::class)->index();
-    });
+    Route::resource('skills', App\Http\Controllers\Admin\SkillController::class);
+    Route::resource('projects', App\Http\Controllers\Admin\ProjectController::class);
 
-    Route::get('/{secret}/projects', function ($secret) {
-        if ($secret !== env('ADMIN_SECRET')) abort(404);
-        return app(App\Http\Controllers\Admin\ProjectController::class)->index();
-    });
-
-    Route::get('/{secret}/messages', function ($secret) {
-        if ($secret !== env('ADMIN_SECRET')) abort(404);
-        return app(App\Http\Controllers\Admin\MessageController::class)->index();
-    });
+    Route::get('messages', [App\Http\Controllers\Admin\MessageController::class, 'index']);
+    Route::delete('messages/{message}', [App\Http\Controllers\Admin\MessageController::class, 'destroy']);
 
 });
