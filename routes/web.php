@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,50 +13,50 @@ use Illuminate\Support\Facades\Auth;
 | Public Pages
 |--------------------
 */
-
 use App\Http\Controllers\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-
-
 /*
 |--------------------
-| Authentication
+| Contact (Public)
 |--------------------
 */
-
-Auth::routes([
-    'register' => false
-]);
-
-/*
-|--------------------
-| Admin Dashboard
-|--------------------
-*/
-
-Route::middleware(['auth'])->group(function () {
-
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
-
-});
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
-
-    Route::resource('skills', App\Http\Controllers\Admin\SkillController::class);
-    Route::resource('projects', App\Http\Controllers\Admin\ProjectController::class);
-    Route::get('messages', [App\Http\Controllers\Admin\MessageController::class, 'index'])
-        ->name('messages.index');
-    Route::delete('messages/{message}', [App\Http\Controllers\Admin\MessageController::class, 'destroy'])
-    ->name('messages.destroy');
-});
 use App\Http\Controllers\ContactController;
 
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
+
+/*
+|--------------------
+| 🔐 SECRET ADMIN DASHBOARD (NO AUTH)
+|--------------------
+*/
+
+Route::prefix('admin')->group(function () {
+
+    Route::get('/{secret}', function ($secret) {
+
+        if ($secret !== env('ADMIN_SECRET')) {
+            abort(404);
+        }
+
+        return view('admin.dashboard');
+    });
+
+    Route::get('/{secret}/skills', function ($secret) {
+        if ($secret !== env('ADMIN_SECRET')) abort(404);
+        return app(App\Http\Controllers\Admin\SkillController::class)->index();
+    });
+
+    Route::get('/{secret}/projects', function ($secret) {
+        if ($secret !== env('ADMIN_SECRET')) abort(404);
+        return app(App\Http\Controllers\Admin\ProjectController::class)->index();
+    });
+
+    Route::get('/{secret}/messages', function ($secret) {
+        if ($secret !== env('ADMIN_SECRET')) abort(404);
+        return app(App\Http\Controllers\Admin\MessageController::class)->index();
+    });
+
+});
