@@ -1,32 +1,49 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\ContactController;
 
 /*
-|--------------------
+|--------------------------------------------------------------------------
 | Public
-|--------------------
+|--------------------------------------------------------------------------
 */
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 /*
-|--------------------
-| 🔐 SECRET ADMIN (NO LOGIN)
-|--------------------
+|--------------------------------------------------------------------------
+| SECRET ADMIN (NO AUTH)
+|--------------------------------------------------------------------------
 */
-Route::middleware('admin.secret')->prefix('admin')->group(function () {
+Route::prefix('admin')->group(function () {
 
     Route::get('/dashboard', function () {
+
+        if (request('key') !== '9fA2xK_8QpLm_2026') {
+            abort(404);
+        }
+
         return view('admin.dashboard');
     });
 
-    Route::resource('skills', App\Http\Controllers\Admin\SkillController::class);
-    Route::resource('projects', App\Http\Controllers\Admin\ProjectController::class);
+    Route::get('/skills', function () {
+        if (request('key') !== '9fA2xK_8QpLm_2026') {
+            abort(404);
+        }
+        return app(\App\Http\Controllers\Admin\SkillController::class)->index();
+    });
 
-    Route::get('messages', [App\Http\Controllers\Admin\MessageController::class, 'index']);
-    Route::delete('messages/{message}', [App\Http\Controllers\Admin\MessageController::class, 'destroy']);
+    Route::get('/projects', function () {
+        if (request('key') !== '9fA2xK_8QpLm_2026') {
+            abort(404);
+        }
+        return app(\App\Http\Controllers\Admin\ProjectController::class)->index();
+    });
+
+    Route::get('/messages', function () {
+        if (request('key') !== '9fA2xK_8QpLm_2026') {
+            abort(404);
+        }
+        return app(\App\Http\Controllers\Admin\MessageController::class)->index();
+    });
 
 });
