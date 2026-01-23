@@ -2,7 +2,7 @@
 
 @section('content')
 
-<form method="POST" action="{{ route('login') }}">
+<form method="POST" action="https://portfolio-laravel-production-c68c.up.railway.app/login">
     @csrf
 
     <div class="mb-3">
