@@ -1,49 +1,41 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
-| Public
+| Web Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 /*
-|--------------------------------------------------------------------------
-| SECRET ADMIN (NO AUTH)
-|--------------------------------------------------------------------------
+|--------------------
+| Public Pages
+|--------------------
 */
-Route::prefix('admin')->group(function () {
 
-    Route::get('/dashboard', function () {
+use App\Http\Controllers\HomeController;
 
-        if (request('key') !== '9fA2xK_8QpLm_2026') {
-            abort(404);
-        }
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-        return view('admin.dashboard');
-    });
 
-    Route::get('/skills', function () {
-        if (request('key') !== '9fA2xK_8QpLm_2026') {
-            abort(404);
-        }
-        return app(\App\Http\Controllers\Admin\SkillController::class)->index();
-    });
 
-    Route::get('/projects', function () {
-        if (request('key') !== '9fA2xK_8QpLm_2026') {
-            abort(404);
-        }
-        return app(\App\Http\Controllers\Admin\ProjectController::class)->index();
-    });
+/*
+|--------------------
+| Authentication
+|--------------------
+*/
 
-    Route::get('/messages', function () {
-        if (request('key') !== '9fA2xK_8QpLm_2026') {
-            abort(404);
-        }
-        return app(\App\Http\Controllers\Admin\MessageController::class)->index();
-    });
 
-});
+
+/*
+|--------------------
+| Admin Dashboard
+|--------------------
+*/
+
+use App\Http\Controllers\ContactController;
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->name('contact.store');

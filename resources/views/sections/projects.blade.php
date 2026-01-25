@@ -25,26 +25,26 @@
 
                         {{-- Image --}}
                         <div class="project-image-container">
-                            <img src="{{ asset('storage/' . $project->image) }}"
+                            <img src="{{ asset($project['image']) }}"
                                  class="project-img"
-                                 alt="{{ $project->title }}">
+                                 alt="{{ $project['title'] }}">
                         </div>
 
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-2 text-light">
-                                {{ $project->title }}
+                                {{ $project['title'] }}
                             </h5>
 
                             {{-- Short Description --}}
                             <p class="text-light small mb-2">
-                                {{ Str::limit($project->description, 100) }}
+                                {{ Str::limit($project['description'], 100) }}
                             </p>
 
                             {{-- View More --}}
-                            @if(strlen($project->description) > 100)
+                            @if(strlen($project['description']) > 100)
                                 <button class="btn btn-sm btn-link text-info p-0"
                                         data-bs-toggle="modal"
-                                        data-bs-target="#projectModal{{ $project->id }}">
+                                        data-bs-target="#projectModal{{ $project['id'] }}">
                                     View more
                                 </button>
                             @endif
@@ -53,7 +53,7 @@
                             <div class="mt-3">
                                 <span class="text-info fw-medium">Technologies:</span>
                                 <div class="technologies-list mt-1">
-                                    {{ $project->technologies }}
+                                    {{ $project['technologies'] }}
                                 </div>
                             </div>
                         </div>
@@ -61,19 +61,19 @@
                         {{-- Footer --}}
                         <div class="card-footer bg-transparent border-top border-secondary text-secondary small">
                             <i class="far fa-calendar me-1"></i>
-                            {{ \Carbon\Carbon::parse($project->created_at)->format('M Y') }}
+                            {{ $project['date'] }}
                         </div>
                     </div>
                 </div>
 
                 {{-- MODAL --}}
-                <div class="modal fade" id="projectModal{{ $project->id }}" tabindex="-1">
+                <div class="modal fade" id="projectModal{{ $project['id'] }}" tabindex="-1">
                     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content bg-dark text-light">
 
                             <div class="modal-header border-secondary">
                                 <h5 class="modal-title fw-bold">
-                                    {{ $project->title }}
+                                    {{ $project['title'] }}
                                 </h5>
                                 <button type="button"
                                         class="btn-close btn-close-white"
@@ -81,23 +81,23 @@
                             </div>
 
                             <div class="modal-body">
-                                <img src="{{ asset('storage/' . $project->image) }}"
+                                <img src="{{ asset($project['image']) }}"
                                      class="img-fluid rounded mb-4"
-                                     alt="{{ $project->title }}">
+                                     alt="{{ $project['title'] }}">
 
                                 <h6 class="text-info mb-2">Description</h6>
                                 <p style="white-space: pre-line;">
-                                    {{ $project->description }}
+                                    {{ $project['description'] }}
                                 </p>
 
                                 <h6 class="text-info mt-4 mb-2">Technologies</h6>
                                 <div class="technologies-list">
-                                    {{ $project->technologies }}
+                                    {{ $project['technologies'] }}
                                 </div>
 
                                 <p class="text-secondary small mt-3">
                                     <i class="far fa-calendar me-1"></i>
-                                    {{ \Carbon\Carbon::parse($project->created_at)->format('M Y') }}
+                                    {{ $project['date'] }}
                                 </p>
                             </div>
 
